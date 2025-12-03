@@ -1,5 +1,5 @@
 <?php
-
+$plateau = [];
 // ===================================================================================
 // 1. BLOC DE CONFIGURATION ET D'INITIALISATION
 // ===================================================================================
@@ -73,7 +73,7 @@ for ($tentative = 1; $tentative <= MAX_TENTATIVES; $tentative++) {
 
     while ($valide == false){
         // Lecture de la saisie
-        echo "Entrez votre proposition (". LONGUEUR_CODE . "initiales, ex: RVBJ) : ";
+        echo "Entrez votre proposition (". LONGUEUR_CODE . " initiales, ex: RVBJ) : ";
         $saisie = readline();
         // Nettoyage : majuscules et suppression des espaces
         $saisie = trim(strtoupper($saisie));
@@ -163,9 +163,22 @@ for ($tentative = 1; $tentative <= MAX_TENTATIVES; $tentative++) {
         $affichageIndices = $affichageIndices . PION_MAL_PLACE." ";
     }
 
+
+   
+
+    $plateau[] = $tentative . ". " . $affichageProposition . "| " . $affichageIndices;
+
+    // Affichage du plateau complet
+    echo "\n--- Plateau de jeu ---\n";
+    echo "------------------------------\n";
+    foreach ($plateau as $indiceeee) {
+        echo $indiceeee . "\n";
+    }
+    echo "------------------------------\n";
+
+    
     // Affichage des indices
-    echo "Proposition : " . $affichageProposition . "\n";
-    echo "Indices : " . $affichageIndices . "\n";
+    
 
     // VOTRE CODE ICI
     // Vérification de la victoire
@@ -173,8 +186,8 @@ for ($tentative = 1; $tentative <= MAX_TENTATIVES; $tentative++) {
         $victoire = true;
         break;
     }
-    
 
+    //
 } // Fin de la boucle principale
 
 // ===================================================================================
@@ -202,3 +215,12 @@ echo "
 
 
 //Joblin Aymeric ♥ - Chapuis--Voisain Kenji ♥
+
+
+
+
+
+
+
+
+
